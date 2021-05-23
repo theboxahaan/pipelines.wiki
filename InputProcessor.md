@@ -13,7 +13,7 @@ async def _process(self, *args, **kwargs):
 ```
 The role of `_process` is a little different from that of `Processor._process`. In this case, it calls the `_processor_coro` with the arguments - `self`, **`self._output_queue`**, `*args`, `**kwargs`.
 
-> `_processor_coro` is ***expected*** to be a coroutine that fills the provided `self._output_queue` with input data. It can be implemented with the following design - 
+> `_processor_coro` is ***expected*** to be a coroutine that fills the provided `self._output_queue` with input data. It can be implemented as follows - 
 > ```python
 > async def input_coro(self:Processor, q_out:asyncio.Queue, *args, **kwargs):
 >     while(True):

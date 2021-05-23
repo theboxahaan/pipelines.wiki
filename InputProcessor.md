@@ -1,0 +1,16 @@
+# class `InputProcessor(Processor)`
+**`master` : [6e0a76a](https://github.com/theboxahaan/pipelines/blob/6e0a76ab58b3bfa756ac8975476586c400713cf3/pipelines/processor.py)**
+
+This class represents the ***input*** nodes of the pipeline's graph. It is a subclass of `Processor` and overrides the `_process` member coroutine. This class' object is instantiated by the `Plumber` **when the `input_srcs` list is empty.**
+
+## Methods
+
+### `_process(...)`
+**Method Signature**
+```python
+async def _process(self, *args, **kwargs):
+    await self._processor_coro(self, self._output_queue, *args, **kwargs)
+```
+The role of `_process` is a little different from that of `Processor._process`. In this case, it calls the `_processor_coro` with the arguments - `self`, **`self._output_queue`**, `*args`, `**kwargs`.
+
+> `_processor_coro` is ***expected*** to be a coroutine that fills the provided `self._output_queue` with input data.  

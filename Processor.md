@@ -93,7 +93,9 @@ The `__init__` constructor sets the values of the attributes based on the argume
 async def _input_handler(self, input_src:list=None):
     ...
 ```
-`_input_handler` waits on each of the queues in the `input_srcs` list and puts a tuple `(elt1, elt2,...)` into the `input_queue` of the object, where each element belongs to one of the queues from the `input_srcs` *(in order of insertion)*  
+`_input_handler` waits on each of the queues in the `input_srcs` list and puts a tuple `(elt1, elt2,...)` into the `input_queue` of the object, where each element belongs to one of the queues from the `input_srcs` *(in order of insertion)*
+
+When `input_srcs` is an empty list or `None`, the `_input_handler_task` stops.
 
 
 ### `_output_handler(...)`
@@ -103,3 +105,5 @@ async def _output_handler(self, output_dest:list=None):
     ...
 ```
 `_output_handler` pops an element off the `output_queue` and puts the same in each of the queues in `output_dests`.
+
+When `output_dests` is an empty list or `None`, the `_output_handler_task` stops.

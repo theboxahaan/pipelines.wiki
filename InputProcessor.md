@@ -15,8 +15,10 @@ The role of `_process` is a little different from that of `Processor._process`. 
 
 > `_processor_coro` is ***expected*** to be a coroutine that fills the provided `self._output_queue` with input data. It can be implemented with the following design - 
 > ```python
-> while(True):
->.         
+> async def input_coro(self:Processor, q_out:asyncio.Queue, *args, **kwargs):
+>     while(True):
+>         inp = *get_input coro*
+>         await q_out.put(inp)
 > ```
 
 *Note- Bear in mind that, since `_processor_coro` is an async function, it cannot be a long *processor bound* call as that will cause the other tasks to suffer. Furthermore, an overeager _processor_coro` can lead to backpressure issues down the line.*

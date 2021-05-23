@@ -7,7 +7,18 @@ An operation can be anything like -
 2. Processing i.e. applying a coroutine to an input element.
 3. Providing outputs for the pipeline.
 
-```
+```bash
+                           ┌-----------------------[Processor]---------------------------┐     
+ ┌-----------┐       ┌-----└---┐                                                    ┌----┘----┐
+ | input_src |  -->  |         |      ┌-------------┐         ┌--------------┐      |         |
+ └-----------┘       |  input  | ---> | input_queue |         | output_queue | ---> | output  |
+                     | handler |      └-------------┘         └--------------┘      | handler |
+ ┌-----------┐       |         |        |     ┌----------------┐    ^               |         |
+ | input_src |  -->  |         |        └---> | processor_coro | ---┘               |         |
+ └-----------┘       └----┐----┘              └----------------┘    ┌-------------┐ └----┐----┘
+                          |                                         | accumulator |      |     
+                          └-----------------------------------------└-------------┘------┘     
+
 ```
 
 ## Attributes

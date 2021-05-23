@@ -1,5 +1,5 @@
 # class `Processor`
-**`master` : [de0c926](https://github.com/theboxahaan/pipelines/blob/de0c92666bfd47b6f329e9c7562f7880843c67a6/pipelines/processor.py)**
+**`master` : [6e0a76a](https://github.com/theboxahaan/pipelines/blob/6e0a76ab58b3bfa756ac8975476586c400713cf3/pipelines/processor.py)**
 
 This class represents the nodes of the pipeline. Each `Processor` instance is tasked with performing an operation.
 An operation can be anything like -

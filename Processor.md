@@ -66,3 +66,40 @@ The `_output_handler` is responsible for populating theses queues with copies of
 
 ### `_env_vars` : *dict*
 This is a `dict` passed by the `Plumber` instrumenting the pipeline to each `Processor` node, containing "environment variables" i.e. variables from contexts that are not directly visible to the `Processor` member functions/variables.
+
+----------------
+
+## Methods
+
+### `__init__(...)`
+**Method Signature**
+```python
+def __init__(self, name:str = None, input_queue:asyncio.Queue = None,
+             output_queue:asyncio.Queue = None, coro = None,
+             input_srcs:set = None, output_dests:set = None,
+             env_vars:dict = None, 
+             *args, **kwargs):
+    ...
+```
+The `__init__` constructor sets the values of the attributes based on the arguments provided and sets up 3 tasks -
+1. `_input_handler_task` ~> `_input_handler` coroutine
+2. `_processor_task` ~> `_processor` coroutine
+3. `_output_handler_task` ~> `_output_handler` coroutine
+
+
+### `_input_handler(...)`
+**Method Signature**
+```python
+async def _input_handler(self, input_src:set=None):
+    ...
+```
+`_input_handler` waits on each of the queues in the `input_srcs` set and puts a tuple `(elt1, elt2,...)` into the `input_queue` of the object, where each element belongs to one of the queues from the `input_srcs` *(in order of insertion)*  
+
+
+### `_output_handler(...)`
+**Method Signature**
+```python
+async def _output_handler(self, output_dest:set=None):
+    ...
+```
+`_output_handler` pops an element off the `output_queue` and puts the same in each of the queues in `output_dests`.

@@ -55,13 +55,13 @@ async def coro(cls, self:Processor, q_elt:tuple, *args, **kwargs)
 ### `_output_accumulator` : *list*
 An empty list to be used for persisting values across calls ? No specific use defined
 
-### `_input_srcs` : *set*
-A `set` of `asyncio.Queue`s represeting the input sources for that particular node. These queues are set up by the `Plumber` that is instrumenting the pipeline and are used for passing data between processors.
+### `_input_srcs` : *list*
+A `list` of `asyncio.Queue`s represeting the input sources for that particular node. These queues are set up by the `Plumber` that is instrumenting the pipeline and are used for passing data between processors.
 
 `_input_srcs` is used by the `_input_handler` to populate the `_input_queue` of the instance.
 
-### `_output_dests` : *set*
-Similar to `_input_srcs`, this is a `set` of `asyncio.Queue`s representing the output destinations for that particular node.
+### `_output_dests` : *list*
+Similar to `_input_srcs`, this is a `list` of `asyncio.Queue`s representing the output destinations for that particular node.
 The `_output_handler` is responsible for populating theses queues with copies of the output of `_process`
 
 ### `_env_vars` : *dict*
@@ -76,7 +76,7 @@ This is a `dict` passed by the `Plumber` instrumenting the pipeline to each `Pro
 ```python
 def __init__(self, name:str = None, input_queue:asyncio.Queue = None,
              output_queue:asyncio.Queue = None, coro = None,
-             input_srcs:set = None, output_dests:set = None,
+             input_srcs:list = None, output_dests:list = None,
              env_vars:dict = None, 
              *args, **kwargs):
     ...
@@ -90,16 +90,16 @@ The `__init__` constructor sets the values of the attributes based on the argume
 ### `_input_handler(...)`
 **Method Signature**
 ```python
-async def _input_handler(self, input_src:set=None):
+async def _input_handler(self, input_src:list=None):
     ...
 ```
-`_input_handler` waits on each of the queues in the `input_srcs` set and puts a tuple `(elt1, elt2,...)` into the `input_queue` of the object, where each element belongs to one of the queues from the `input_srcs` *(in order of insertion)*  
+`_input_handler` waits on each of the queues in the `input_srcs` list and puts a tuple `(elt1, elt2,...)` into the `input_queue` of the object, where each element belongs to one of the queues from the `input_srcs` *(in order of insertion)*  
 
 
 ### `_output_handler(...)`
 **Method Signature**
 ```python
-async def _output_handler(self, output_dest:set=None):
+async def _output_handler(self, output_dest:list=None):
     ...
 ```
 `_output_handler` pops an element off the `output_queue` and puts the same in each of the queues in `output_dests`.

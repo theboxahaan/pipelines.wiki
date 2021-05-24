@@ -135,4 +135,4 @@ await self._processor_coro(self, input_element, *args, **kwargs)
 ```
 Note that, 
 1. `*args, **kwargs` were passed in the `Processor.__init__` call
-2. `self._processor_coro` **needs to return a value**.
+2. `self._processor_coro` **needs to return a value** which is put into the node's `output_queue`

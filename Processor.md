@@ -107,3 +107,13 @@ async def _output_handler(self, output_dest:list=None):
 `_output_handler` pops an element off the `output_queue` and puts the same in each of the queues in `output_dests`.
 
 When `output_dests` is an empty list or `None`, the `_output_handler_task` stops.
+
+
+### `_process(...)`
+**Method Signature**
+```python
+async def _process(self, *args, **kwargs):
+    ...
+```
+`_processor_task` is the task that is responsible for the processing of input data in each node. `_process` waits on the `_input_queue` of the node and for each element is pops off the queue, it does the following-
+1. Create a task `_processor_task()`

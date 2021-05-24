@@ -50,7 +50,7 @@ In which case, the signature becomes -
 @classmethod
 async def coro(cls, self:Processor, q_elt:tuple, *args, **kwargs)
 ```
-> The signature is also different for instances of class `InputProcessor` where `q_elt:tuple` ~> `q_out:asyncio.Queue` which is a reference to `_output_queue`. 
+> The signature is also different for instances of class `InputProcessor` where `q_elt:tuple` is replaced by `q_out:asyncio.Queue` which is a reference to the `output_queue`. Refer [here](https://github.com/theboxahaan/pipelines/wiki/Processor/#_process) for more. 
 
 ### `_output_accumulator` : *list*
 An empty list to be used for persisting values across calls ? No specific use defined

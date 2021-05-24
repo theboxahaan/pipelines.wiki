@@ -50,6 +50,8 @@ In which case, the signature becomes -
 @classmethod
 async def coro(cls, self:Processor, q_elt:tuple, *args, **kwargs)
 ```
+---------------------
+
 > The signature is also different for instances of class `InputProcessor` where `q_elt:tuple` is replaced by `q_out:asyncio.Queue` which is a reference to the `output_queue`.
 > The difference between `Processor._process` and `InputProcessor._process` is in the way they expect `self._processor_coro` to behave. This is evident in their function signature -
 ```python
@@ -60,6 +62,8 @@ async def coro(self, q_element, *args, **kwargs)
 async def coro(self, output_queue, *args, **kwargs)
 ```  
 > That is, `Processor._processor_coro` works with input data while `InputProcessor._processor_coro` needs a reference to the `ouput_queue` to fill it up.
+
+--------------
 
 ### `_output_accumulator` : *list*
 An empty list to be used for persisting values across calls ? No specific use defined

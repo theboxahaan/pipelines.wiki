@@ -11,7 +11,7 @@ This class represents the ***input*** nodes of the pipeline's graph. It is a sub
 async def _process(self, *args, **kwargs):
     await self._processor_coro(self, self._output_queue, *args, **kwargs)
 ```
-The role of `_process` is a little different from that of `Processor._process`. In this case, it calls the `_processor_coro` with the arguments - `self`, **`self._output_queue`**, `*args`, `**kwargs`.
+The role of `_process` is [a little different](https://github.com/theboxahaan/pipelines/wiki/Processor#_process) from that of `Processor._process`. In this case, it calls the `_processor_coro` with the arguments - `self`, **`self._output_queue`**, `*args`, `**kwargs`.
 
 > `_processor_coro` is ***expected*** to be a coroutine that fills the provided `self._output_queue` with input data. It can be implemented as follows - 
 > ```python
@@ -21,4 +21,4 @@ The role of `_process` is a little different from that of `Processor._process`. 
 >         await q_out.put(inp)
 > ```
 
-*Note- Bear in mind that, since `_processor_coro` is an async function, it cannot be a long *processor bound* call as that will cause the other tasks to suffer. Furthermore, an overeager _processor_coro` can lead to backpressure issues down the line.*
+*Note- Bear in mind that, since `_processor_coro` is an async function, it cannot be a long *processor bound* call as that will cause the other tasks to suffer. Furthermore, an overeager `_processor_coro` can lead to backpressure issues down the line.*

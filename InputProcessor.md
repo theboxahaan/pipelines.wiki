@@ -1,5 +1,5 @@
 # class `InputProcessor(Processor)`
-**`master` : [6e0a76a](https://github.com/theboxahaan/pipelines/blob/6e0a76ab58b3bfa756ac8975476586c400713cf3/pipelines/processor.py)**
+**`master` : [8817a59](https://github.com/theboxahaan/pipelines/blob/8817a59604fdf052677dcc456486c0e94640f9a3/pipelines/processor.py)**
 
 This class represents the ***input*** nodes of the pipeline's graph. It is a subclass of `Processor` and overrides the `_process` member coroutine. This class' object is instantiated by the `Plumber` **when the `input_srcs` list is empty.**
 

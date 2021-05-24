@@ -116,8 +116,19 @@ async def _process(self, *args, **kwargs):
     ...
 ```
 `_processor_task` is the task that is responsible for the processing of input data in each node. `_process` waits on the `_input_queue` of the node and for each element is pops off the queue, it does the following-
-- Create a task `_processor_task()` that takes in the element *(input)* and calls 
+- Create a task `_processor_task(input_element, *args, **kwargs)` that takes in the element *(input)* and calls 
 ```python
 await self._processor_coro(self, input_element, *args, **kwargs)
 ```
+Note that, 
+1. `*args, **kwargs` were passed in the `Processor.__init__` call
+2. `self._processor_coro` **needs to return a value**.
 
+> The difference between `Processor._process` and `InputProcessor._process` is in the way they expect `self._processor_coro` to behave. This is evident in their function signature
+```python
+# Processor._processor_coro
+async def coro(self, q_element, *args, **kwargs)
+
+# InputProcessor._processor_coro
+async def coro(self, output_queue, *args, **kwargs)
+``` 

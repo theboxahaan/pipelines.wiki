@@ -73,6 +73,7 @@ Each item in the `nodes` dict is in turn a dict describing the characteristics o
 2. `args`       ~> This maps directly to the arguments of the `Processor._processor` coroutine.
 3. `properties` ~> This dict is used to manipulate the creation of the `liason_q_graph`. The only property currently supported is [`aggregate_inputs`](#__liason_q_graph--list)
 
+------------
 
 ## Methods
 

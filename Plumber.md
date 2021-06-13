@@ -39,15 +39,15 @@ Note, that when `aggregate_inputs` is set to `False`, the inputs to that node ar
 ```bash
 # with aggregate_inputs: False         with aggregate_inputs: True
 
------------                              ----------------------
-(output n2)                              (output n2, output n3)
------------                              ----------------------
-(output n3)                              (output n2, output n3)
------------                              ----------------------
-(output n3)                                                    
------------                                                    
-(output n2)                                                    
------------                                                    
+   ┌-------------┐                     ┌------------------------┐
+   | (output n2) |                     | (output n2, output n3) |
+   ┌-------------┐                     ┌------------------------┐
+   | (output n3) |                     | (output n2, output n3) |
+   ┌-------------┐                     └------------------------┘
+   | (output n3) |                                           
+   ┌-------------┐                                           
+   | (output n2) |                                           
+   └-------------┘                                           
 ```
 
 ### `__node_list` : *list*

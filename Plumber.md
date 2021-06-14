@@ -90,7 +90,12 @@ The `Plumber` class constructor takes three arguments -
 
 The `__init__` function also calls the `_parse_input_graph` function to create the `liason_q_graph` for the given input.
 
+
 ### `create_pipeline()`
+**Method Signature**
+```python
+def create_pipeline():
+```
 Calls [`_create_pipline`](#_create_pipeline) with `__input_d['nodes']` and `__liason_q_graph` as the arguments
 
 

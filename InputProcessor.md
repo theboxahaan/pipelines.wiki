@@ -1,4 +1,4 @@
-# class `InputProcessor(Processor)`
+# class `InputProcessor`
 
 This class represents the ***input*** nodes of the pipeline's graph. It is a subclass of `Processor` and overrides the `_process` member coroutine. This class' object is instantiated by the `Plumber` **when the `input_srcs` list is empty.**
 

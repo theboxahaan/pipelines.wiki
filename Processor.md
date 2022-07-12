@@ -65,16 +65,16 @@ async def coro(self, output_queue, *args, **kwargs)
 --------------
 
 #### `_output_accumulator` : *list*
-An empty list to be used for persisting values across calls ? No specific use defined
+An empty list to be used for persisting values across calls? No specific use defined
 
 #### `_input_srcs` : *list*
-A `list` of `asyncio.Queue`s represeting the input sources for that particular node. These queues are set up by the `Plumber` that is instrumenting the pipeline and are used for passing data between processors.
+A `list` of `asyncio.Queue`s representing the input sources for that particular node. These queues are set up by the `Plumber` that is instrumenting the pipeline and are used for passing data between processors.
 
 `_input_srcs` is used by the `_input_handler` to populate the `_input_queue` of the instance.
 
 #### `_output_dests` : *list*
 Similar to `_input_srcs`, this is a `list` of `asyncio.Queue`s representing the output destinations for that particular node.
-The `_output_handler` is responsible for populating theses queues with copies of the output of `_process`
+The `_output_handler` is responsible for populating these queues with copies of the output of `_process`
 
 #### `_env_vars` : *dict*
 This is a `dict` passed by the `Plumber` instrumenting the pipeline to each `Processor` node, containing "environment variables" i.e. variables from contexts that are not directly visible to the `Processor` member functions/variables.
@@ -94,9 +94,9 @@ def __init__(self, name:str = None, input_queue:asyncio.Queue = None,
     ...
 ```
 The `__init__` constructor sets the values of the attributes based on the arguments provided and sets up 3 tasks -
-1. `_input_handler_task` ~> `_input_handler` coroutine
-2. `_processor_task` ~> `_processor` coroutine
-3. `_output_handler_task` ~> `_output_handler` coroutine
+1. `_input_handler_task`   : `_input_handler` coroutine
+2. `_processor_task`       : `_processor` coroutine
+3. `_output_handler_task`  : `_output_handler` coroutine
 
 
 #### `_input_handler(...)`

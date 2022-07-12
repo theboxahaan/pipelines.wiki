@@ -5,7 +5,7 @@ It sets up a series of producer-consumer relationships using `asyncio.Queue`s be
 
 ## Attributes
 
-### `__liason_q_graph` : *list*
+#### `__liason_q_graph` : *list*
 This attribute is set by the `Plumber._parse_input_graph` method and holds the liason queue graph for the specified `input_d`. *Liason Queues* are the `asyncio.Queue`s that build the ***producer-consumer*** relationships between the nodes of the graph. The structure is inspired by an adjacency graph -
 
 As an example a dummy `input_d` and its resulting `liason_q_graph` is shown
@@ -50,16 +50,16 @@ Note, that when `aggregate_inputs` is set to `False`, the inputs to that node ar
    └-------------┘                                           
 ```
 
-### `__node_list` : *list*
+#### `__node_list` : *list*
 A list of `Processor` instances correspoding to each node.
 
-### `__coro_map` : *function*
+#### `__coro_map` : *function*
 Function that takes the `input_d['nodes']['<node_name>']['coro']` as input and returns the appropriate coroutine as output.
 
-### `__env_vars` : *dict*
+#### `__env_vars` : *dict*
 A dictionary containing variables that the caller of `Plumber` might want to pass to the `Processor` instances. This `dict` is set as the `Processor._env_vars` attribute of every node in the graph.
  
-### `__input_d` : *dict*
+#### `__input_d` : *dict*
 The input data structure containing the node descriptions and the connecting graph
 ```python
 input_d = \
@@ -77,8 +77,8 @@ Each item in the `nodes` dict is in turn a dict describing the characteristics o
 
 ## Methods
 
-### `__init__(...)`
-**Method Signature**
+#### `__init__(...)`
+
 ```python
 def __init__(self, input_d:dict=None, coro_map=None, env_vars:dict=None):
     ...
@@ -91,16 +91,16 @@ The `Plumber` class constructor takes three arguments -
 The `__init__` function also calls the `_parse_input_graph` function to create the `liason_q_graph` for the given input.
 
 
-### `create_pipeline()`
-**Method Signature**
+#### `create_pipeline()`
+
 ```python
 def create_pipeline():
 ```
 Calls [`_create_pipline`](#_create_pipeline) with `__input_d['nodes']` and `__liason_q_graph` as the arguments
 
 
-### `_create_pipeline(...)`
-**Method Signature**
+#### `_create_pipeline(...)`
+
 ```python
 def _create_pipeline(self, nodes_d:dict=None, liason_g:list=None):
 ``` 
@@ -108,8 +108,8 @@ Given the liason queue graph, this method instantiates the `Processor` / `InputP
 
 The `env_vars` dict is also passed to each `Processor` / `InputProcessor` instance.
 
-### `_parse_input_graph(...)`
-**Method Signature** 
+#### `_parse_input_graph(...)`
+
 ```python
 def _parse_input_graph(self, input_d:dict):
 ```

@@ -1,5 +1,4 @@
 # class `Processor`
-**`master` : [8817a59](https://github.com/theboxahaan/pipelines/blob/8817a59604fdf052677dcc456486c0e94640f9a3/pipelines/processor.py)**
 
 This class represents the nodes of the pipeline. Each `Processor` instance is tasked with performing an operation.
 An operation can be anything like -
@@ -22,19 +21,19 @@ An operation can be anything like -
 ```
 
 ## Attributes
-### `_name` : *str*
+#### `_name` : *str*
 Contains the name *string* for that particular node
 
-### `_uuid` : *str*
+#### `_uuid` : *str*
 A unique identifier for that node.
 
-### `_input_queue` : *asyncio.Queue*
+#### `_input_queue` : *asyncio.Queue*
 The input Queue for the node. This queue contains `tuples` of the form `(input1, input2, ...)` with each `input` coming from the output of one of the input sources.
 
-### `_output_queue` : *asyncio.Queue*
+#### `_output_queue` : *asyncio.Queue*
 The output Queue for the node. This queue contains the output of the `_processor_coro` coroutine.
 
-### `_processor_coro` : *coroutine object*
+#### `_processor_coro` : *coroutine object*
 The associated coroutine with this `Processor` instance. This is the coroutine that does the actual processing expected of that node.
 The function signature of this coroutine is - 
 
@@ -65,27 +64,27 @@ async def coro(self, output_queue, *args, **kwargs)
 
 --------------
 
-### `_output_accumulator` : *list*
+#### `_output_accumulator` : *list*
 An empty list to be used for persisting values across calls ? No specific use defined
 
-### `_input_srcs` : *list*
+#### `_input_srcs` : *list*
 A `list` of `asyncio.Queue`s represeting the input sources for that particular node. These queues are set up by the `Plumber` that is instrumenting the pipeline and are used for passing data between processors.
 
 `_input_srcs` is used by the `_input_handler` to populate the `_input_queue` of the instance.
 
-### `_output_dests` : *list*
+#### `_output_dests` : *list*
 Similar to `_input_srcs`, this is a `list` of `asyncio.Queue`s representing the output destinations for that particular node.
 The `_output_handler` is responsible for populating theses queues with copies of the output of `_process`
 
-### `_env_vars` : *dict*
+#### `_env_vars` : *dict*
 This is a `dict` passed by the `Plumber` instrumenting the pipeline to each `Processor` node, containing "environment variables" i.e. variables from contexts that are not directly visible to the `Processor` member functions/variables.
 
 ----------------
 
 ## Methods
 
-### `__init__(...)`
-**Method Signature**
+#### `__init__(...)`
+
 ```python
 def __init__(self, name:str = None, input_queue:asyncio.Queue = None,
              output_queue:asyncio.Queue = None, coro = None,
@@ -100,8 +99,8 @@ The `__init__` constructor sets the values of the attributes based on the argume
 3. `_output_handler_task` ~> `_output_handler` coroutine
 
 
-### `_input_handler(...)`
-**Method Signature**
+#### `_input_handler(...)`
+
 ```python
 async def _input_handler(self, input_src:list=None):
     ...
@@ -111,8 +110,8 @@ async def _input_handler(self, input_src:list=None):
 When `input_srcs` is an empty list or `None`, the `_input_handler_task` stops.
 
 
-### `_output_handler(...)`
-**Method Signature**
+#### `_output_handler(...)`
+
 ```python
 async def _output_handler(self, output_dest:list=None):
     ...
@@ -122,8 +121,8 @@ async def _output_handler(self, output_dest:list=None):
 When `output_dests` is an empty list or `None`, the `_output_handler_task` stops.
 
 
-### `_process(...)`
-**Method Signature**
+#### `_process(...)`
+
 ```python
 async def _process(self, *args, **kwargs):
     ...
